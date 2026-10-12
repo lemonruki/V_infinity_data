@@ -4,11 +4,11 @@
  "start": "20200102",
  "end": "20231229",
  "fin_floor": "20170101",
- "pilot": true,
- "commit": "1e7746d8b7987877667938fd495ca7cb2cb39374",
+ "pilot": false,
+ "commit": "65ddaff5f3581279937192e0fb9f92739d7f512d",
  "dirty": false,
- "created_at": "2026-10-12 11:24:41",
- "n_dates": null,
+ "created_at": "2026-10-12 15:25:06",
+ "n_dates": 970,
  "universe": [
   "000001",
   "000002",
@@ -3307,18 +3307,856 @@
   "605599"
  ],
  "missing_tables": [],
+ "dropped_rows": {
+  "top10_holders": {
+   "rule": "period_after_2023",
+   "condition": "end_date > 20231231",
+   "reason": "期间标签（报告期）在 2024 年的行：设计期内不存在这个期间，导出只到期间标签 20231231（用户 2026-10-12 裁定）。validate_frame 不放宽，没有登记规则的表出现越线日期仍整体失败。本机实测 002439.SZ 于 20231228 公告、end_date=20240104 的 20 行（报告期晚于公告日，属数据源异常）",
+   "rows": 10,
+   "kept": 579698
+  },
+  "forecast": {
+   "rule": "period_after_2023",
+   "condition": "end_date > 20231231",
+   "reason": "期间标签（报告期）在 2024 年的行：设计期内不存在这个期间，导出只到期间标签 20231231（用户 2026-10-12 裁定）。validate_frame 不放宽，没有登记规则的表出现越线日期仍整体失败。本机实测 65 行（2023 年内公告 2024 年一季报等的预告，end_date 最大 20240331）",
+   "rows": 1,
+   "kept": 17811
+  },
+  "stk_holdernumber": {
+   "rule": "period_after_2023",
+   "condition": "end_date > 20231231",
+   "reason": "期间标签（报告期）在 2024 年的行：设计期内不存在这个期间，导出只到期间标签 20231231（用户 2026-10-12 裁定）。validate_frame 不放宽，没有登记规则的表出现越线日期仍整体失败。本机实测 4 行",
+   "rows": 2,
+   "kept": 96604
+  },
+  "pledge_stat": {
+   "rule": "observation_after_seal",
+   "condition": "end_date > 20231229",
+   "reason": "pledge_stat 没有公告日，以 end_date 作为观测日期，只保留 ≤ 20231229 的行（用户 2026-10-12 裁定）；保留的行数写进 MANIFEST，行数过少时 E7 的质押过滤项标为“设计期数据不可用”",
+   "rows": 228958,
+   "kept": 387129
+  }
+ },
+ "fin_early_ann": {
+  "income": {
+   "rows_ann_before_floor": 141,
+   "f_ann_date_min": "20170124",
+   "f_ann_date_max": "20210831",
+   "end_date_min": "20141231",
+   "end_date_max": "20160930",
+   "rows_ann_after_end_actual_in_window": 0
+  },
+  "balancesheet": {
+   "rows_ann_before_floor": 143,
+   "f_ann_date_min": "20170124",
+   "f_ann_date_max": "20210831",
+   "end_date_min": "20141231",
+   "end_date_max": "20160930",
+   "rows_ann_after_end_actual_in_window": 0
+  },
+  "cashflow": {
+   "rows_ann_before_floor": 73,
+   "f_ann_date_min": "20170105",
+   "f_ann_date_max": "20220726",
+   "end_date_min": "20141231",
+   "end_date_max": "20160930",
+   "rows_ann_after_end_actual_in_window": 0
+  }
+ },
+ "chunk_rows": 500000,
  "max_file_bytes": 94371840,
  "files": [
   {
-   "path": "base_grids.parquet",
+   "path": "base_grids.part000.parquet",
    "table": "base_grids",
-   "rows": 1263261,
-   "bytes": 46866959,
-   "sha256": "ec304a4a95f88e5acc2b88da2ad79bbc2e5cf6cd5133020e13d476efd7d71ecf",
+   "rows": 500000,
+   "bytes": 18854221,
+   "sha256": "da9e05adc9b04f0d0975ff5fd62f5154b35aeb3e9fb74e3069991203847e4d92",
    "date_ranges": {
     "trade_date": [
      "20200102",
-     "20210923"
+     "20200914"
+    ]
+   }
+  },
+  {
+   "path": "base_grids.part001.parquet",
+   "table": "base_grids",
+   "rows": 500000,
+   "bytes": 18588380,
+   "sha256": "ea0a3afb54dce2d6884dde7ac07c30a6a9386d68eb6ff3fddc6ad1083a9838bb",
+   "date_ranges": {
+    "trade_date": [
+     "20200914",
+     "20210524"
+    ]
+   }
+  },
+  {
+   "path": "base_grids.part002.parquet",
+   "table": "base_grids",
+   "rows": 500000,
+   "bytes": 18876767,
+   "sha256": "8f17d0be972d6ad0061173353b60d2178267860368fb31bebae2214dc6ca5bdc",
+   "date_ranges": {
+    "trade_date": [
+     "20210524",
+     "20220114"
+    ]
+   }
+  },
+  {
+   "path": "base_grids.part003.parquet",
+   "table": "base_grids",
+   "rows": 500000,
+   "bytes": 18940706,
+   "sha256": "1907f42e962051678164283d391cd81593e8928aa853ecd830b1c901876d974b",
+   "date_ranges": {
+    "trade_date": [
+     "20220114",
+     "20220906"
+    ]
+   }
+  },
+  {
+   "path": "base_grids.part004.parquet",
+   "table": "base_grids",
+   "rows": 500000,
+   "bytes": 18656283,
+   "sha256": "6d79deadfc9cc0d4d87f70a8d3aafc6b0d29e3d78fa425b9f50139eea04ed87c",
+   "date_ranges": {
+    "trade_date": [
+     "20220906",
+     "20230428"
+    ]
+   }
+  },
+  {
+   "path": "base_grids.part005.parquet",
+   "table": "base_grids",
+   "rows": 500000,
+   "bytes": 18378724,
+   "sha256": "5491f49f6958a90a2d67d9fe460005be23f8753d930a58fdb5b4a2ee232b5ff1",
+   "date_ranges": {
+    "trade_date": [
+     "20230428",
+     "20231213"
+    ]
+   }
+  },
+  {
+   "path": "base_grids.part006.parquet",
+   "table": "base_grids",
+   "rows": 40091,
+   "bytes": 1803825,
+   "sha256": "e61712c736026bed392f04d7c260e551c2d28ac5d85ce6c018aa5ae6f22fd742",
+   "date_ranges": {
+    "trade_date": [
+     "20231213",
+     "20231229"
+    ]
+   }
+  },
+  {
+   "path": "dividends.parquet",
+   "table": "dividends",
+   "rows": 8807,
+   "bytes": 45245,
+   "sha256": "8a9f3448eb657d0c411bf990ecf0a66df3a89bb35c8e4f6073d8c7291ce75315",
+   "date_ranges": {
+    "ex_date": [
+     "20200120",
+     "20231229"
+    ]
+   }
+  },
+  {
+   "path": "codes.parquet",
+   "table": "codes",
+   "rows": 3295,
+   "bytes": 11183,
+   "sha256": "548fff4815a08aadc331c985e37ba742e370d3fde109c9df3cc45ff42d134694",
+   "date_ranges": {}
+  },
+  {
+   "path": "trade_cal.parquet",
+   "table": "trade_cal",
+   "rows": 970,
+   "bytes": 3898,
+   "sha256": "358d29bc823bc50a9742a5b0fefece8a5e35bf3451c954934524fbb85c4958a9",
+   "date_ranges": {
+    "cal_date": [
+     "20200102",
+     "20231229"
+    ]
+   }
+  },
+  {
+   "path": "raw/daily.part000.parquet",
+   "table": "raw/daily",
+   "rows": 500000,
+   "bytes": 3911122,
+   "sha256": "16e9566dae769d912319e6f93a3601a0d964e4ccd88e7b8c582caf8824bf18d2",
+   "date_ranges": {
+    "trade_date": [
+     "20200102",
+     "20200915"
+    ]
+   }
+  },
+  {
+   "path": "raw/daily.part001.parquet",
+   "table": "raw/daily",
+   "rows": 500000,
+   "bytes": 3895722,
+   "sha256": "c0d020f2791bfe4ebe9a46890d79755aab91a04bf33a0b44fb36312adcfef5ba",
+   "date_ranges": {
+    "trade_date": [
+     "20200915",
+     "20210527"
+    ]
+   }
+  },
+  {
+   "path": "raw/daily.part002.parquet",
+   "table": "raw/daily",
+   "rows": 500000,
+   "bytes": 3839029,
+   "sha256": "fcf3dac545d432a925a038848c346d19532b15b0a85f71e9c11dd31b30d80dfe",
+   "date_ranges": {
+    "trade_date": [
+     "20210527",
+     "20220120"
+    ]
+   }
+  },
+  {
+   "path": "raw/daily.part003.parquet",
+   "table": "raw/daily",
+   "rows": 500000,
+   "bytes": 3813718,
+   "sha256": "7f2cf90b05698b83a39d1e230ddf9c2db8f4e05a0988699e6112663630451eed",
+   "date_ranges": {
+    "trade_date": [
+     "20220120",
+     "20220919"
+    ]
+   }
+  },
+  {
+   "path": "raw/daily.part004.parquet",
+   "table": "raw/daily",
+   "rows": 500000,
+   "bytes": 3846067,
+   "sha256": "366c89b205414d6dd0848ccb3cf0504ccae43f366df23cb7d498cf1f9ce9a49d",
+   "date_ranges": {
+    "trade_date": [
+     "20220919",
+     "20230518"
+    ]
+   }
+  },
+  {
+   "path": "raw/daily.part005.parquet",
+   "table": "raw/daily",
+   "rows": 489781,
+   "bytes": 3911036,
+   "sha256": "385fba30e06ccfa4b35bab437a14001f44f0fab719f3c9c1c7d32b8eb33cd2fa",
+   "date_ranges": {
+    "trade_date": [
+     "20230518",
+     "20231229"
+    ]
+   }
+  },
+  {
+   "path": "raw/stk_limit.part000.parquet",
+   "table": "raw/stk_limit",
+   "rows": 500000,
+   "bytes": 1966445,
+   "sha256": "a09c1c9f834d5c2ba6b6bfd0425145cb47e44e52958a9c572ecd4f0e6fb3634a",
+   "date_ranges": {
+    "trade_date": [
+     "20200102",
+     "20200915"
+    ]
+   }
+  },
+  {
+   "path": "raw/stk_limit.part001.parquet",
+   "table": "raw/stk_limit",
+   "rows": 500000,
+   "bytes": 2011711,
+   "sha256": "05dc6630f6ca74a28011ec8ac095e98f9b6ebafc576ef7efa3337bd88e149ff7",
+   "date_ranges": {
+    "trade_date": [
+     "20200915",
+     "20210526"
+    ]
+   }
+  },
+  {
+   "path": "raw/stk_limit.part002.parquet",
+   "table": "raw/stk_limit",
+   "rows": 500000,
+   "bytes": 2032343,
+   "sha256": "2e27f168d6b0b8089204accbd89ab717d6cf426b178d7731e5bd49c323ed6d96",
+   "date_ranges": {
+    "trade_date": [
+     "20210526",
+     "20220119"
+    ]
+   }
+  },
+  {
+   "path": "raw/stk_limit.part003.parquet",
+   "table": "raw/stk_limit",
+   "rows": 500000,
+   "bytes": 2016204,
+   "sha256": "193d30369153432a6584dd0035c6bffe74a4f8096d4782283b0d609a885d086f",
+   "date_ranges": {
+    "trade_date": [
+     "20220119",
+     "20220915"
+    ]
+   }
+  },
+  {
+   "path": "raw/stk_limit.part004.parquet",
+   "table": "raw/stk_limit",
+   "rows": 500000,
+   "bytes": 1994506,
+   "sha256": "45225a3459f74cde325cf3897ee807ec0b6a265ce17d6fd285ef66cae1a259ac",
+   "date_ranges": {
+    "trade_date": [
+     "20220915",
+     "20230515"
+    ]
+   }
+  },
+  {
+   "path": "raw/stk_limit.part005.parquet",
+   "table": "raw/stk_limit",
+   "rows": 499143,
+   "bytes": 1988252,
+   "sha256": "22242accee92cfc2c4889f6e568aaff2375356bd8440b5f381f50021023882a4",
+   "date_ranges": {
+    "trade_date": [
+     "20230515",
+     "20231229"
+    ]
+   }
+  },
+  {
+   "path": "raw/daily_basic.part000.parquet",
+   "table": "raw/daily_basic",
+   "rows": 500000,
+   "bytes": 12620098,
+   "sha256": "89ee2718865f39ec653d1fb73239009e38b45064c2e5ffe345ebcff6bf6d9c19",
+   "date_ranges": {
+    "trade_date": [
+     "20200102",
+     "20200915"
+    ]
+   }
+  },
+  {
+   "path": "raw/daily_basic.part001.parquet",
+   "table": "raw/daily_basic",
+   "rows": 500000,
+   "bytes": 12725082,
+   "sha256": "29538f166d35d4ec39fcd325a5e22efff5fdec9b7a1fbf3c6e2090e826e2ca57",
+   "date_ranges": {
+    "trade_date": [
+     "20200915",
+     "20210527"
+    ]
+   }
+  },
+  {
+   "path": "raw/daily_basic.part002.parquet",
+   "table": "raw/daily_basic",
+   "rows": 500000,
+   "bytes": 12850389,
+   "sha256": "2950ccb5d824e58e1dfb02cb4304e2ed5db77461e541ca3cd71845568d3d58e4",
+   "date_ranges": {
+    "trade_date": [
+     "20210527",
+     "20220120"
+    ]
+   }
+  },
+  {
+   "path": "raw/daily_basic.part003.parquet",
+   "table": "raw/daily_basic",
+   "rows": 500000,
+   "bytes": 12924668,
+   "sha256": "b18fc949eb275766593d6e219779a62dda80fea2af53c25ebfa2f1dc6890dfdc",
+   "date_ranges": {
+    "trade_date": [
+     "20220120",
+     "20220919"
+    ]
+   }
+  },
+  {
+   "path": "raw/daily_basic.part004.parquet",
+   "table": "raw/daily_basic",
+   "rows": 500000,
+   "bytes": 12641345,
+   "sha256": "5cc076af922593e1a488edf2d54c27ad661ca0dfa265c284094d81e8580f8f7e",
+   "date_ranges": {
+    "trade_date": [
+     "20220919",
+     "20230518"
+    ]
+   }
+  },
+  {
+   "path": "raw/daily_basic.part005.parquet",
+   "table": "raw/daily_basic",
+   "rows": 490239,
+   "bytes": 12325391,
+   "sha256": "22944240892685a91b40f6d2f1ce1b5983c1f5c8e48185c269a4e582c21e4f3e",
+   "date_ranges": {
+    "trade_date": [
+     "20170103",
+     "20231229"
+    ]
+   }
+  },
+  {
+   "path": "raw/moneyflow.part000.parquet",
+   "table": "raw/moneyflow",
+   "rows": 500000,
+   "bytes": 18578121,
+   "sha256": "5efb31c9b32e7290358280a7e1f291c79fc1384e03f6289f8962c685f901510e",
+   "date_ranges": {
+    "trade_date": [
+     "20200102",
+     "20200916"
+    ]
+   }
+  },
+  {
+   "path": "raw/moneyflow.part001.parquet",
+   "table": "raw/moneyflow",
+   "rows": 500000,
+   "bytes": 18108468,
+   "sha256": "d93135cf8c1c906f5d0345e5caa0f431119a0294feb44bae7914b3adfe74dad7",
+   "date_ranges": {
+    "trade_date": [
+     "20200916",
+     "20210527"
+    ]
+   }
+  },
+  {
+   "path": "raw/moneyflow.part002.parquet",
+   "table": "raw/moneyflow",
+   "rows": 500000,
+   "bytes": 18676757,
+   "sha256": "967c24d13b033e20e4fb851af3d56a5388e8e906459935c67cd204b71f6575b7",
+   "date_ranges": {
+    "trade_date": [
+     "20210527",
+     "20220120"
+    ]
+   }
+  },
+  {
+   "path": "raw/moneyflow.part003.parquet",
+   "table": "raw/moneyflow",
+   "rows": 500000,
+   "bytes": 18701940,
+   "sha256": "83197482efd98be93b9388ad1a47dd7aded93172b39380cd3bf69575d0b5ff20",
+   "date_ranges": {
+    "trade_date": [
+     "20220120",
+     "20220919"
+    ]
+   }
+  },
+  {
+   "path": "raw/moneyflow.part004.parquet",
+   "table": "raw/moneyflow",
+   "rows": 500000,
+   "bytes": 18491500,
+   "sha256": "d90db493d8edab03c93e30c426e6441647801fb637b581fd7362ed33195467b9",
+   "date_ranges": {
+    "trade_date": [
+     "20220919",
+     "20230518"
+    ]
+   }
+  },
+  {
+   "path": "raw/moneyflow.part005.parquet",
+   "table": "raw/moneyflow",
+   "rows": 489744,
+   "bytes": 17862819,
+   "sha256": "ffc2df15d7de37474b7b1674f8fe94d2b13eb915f3aca8254d6585c58c51a913",
+   "date_ranges": {
+    "trade_date": [
+     "20230518",
+     "20231229"
+    ]
+   }
+  },
+  {
+   "path": "raw/margin_detail.part000.parquet",
+   "table": "raw/margin_detail",
+   "rows": 500000,
+   "bytes": 5473566,
+   "sha256": "43f9716ce8dc8c7df763203e957a88d1a4c89bcccee8e2966f06d63ed1e0d5fe",
+   "date_ranges": {
+    "trade_date": [
+     "20200102",
+     "20210625"
+    ]
+   }
+  },
+  {
+   "path": "raw/margin_detail.part001.parquet",
+   "table": "raw/margin_detail",
+   "rows": 500000,
+   "bytes": 5494153,
+   "sha256": "66422128c0c2dceb326b08605edb36bdd7557c5df35d3a93c7ecdd7215c8c6a4",
+   "date_ranges": {
+    "trade_date": [
+     "20210625",
+     "20221130"
+    ]
+   }
+  },
+  {
+   "path": "raw/margin_detail.part002.parquet",
+   "table": "raw/margin_detail",
+   "rows": 492378,
+   "bytes": 5360656,
+   "sha256": "61211c4d37269f53b975ed31c131a9051df463414bc8e5a191c136deb4b7bed5",
+   "date_ranges": {
+    "trade_date": [
+     "20221130",
+     "20231229"
+    ]
+   }
+  },
+  {
+   "path": "raw/limit_list_d.parquet",
+   "table": "raw/limit_list_d",
+   "rows": 76082,
+   "bytes": 552925,
+   "sha256": "4949e9b0936ec317a35ed8a83bc3e44fcd58df0576cd2cbf8b69ecc55061e1cb",
+   "date_ranges": {
+    "trade_date": [
+     "20200102",
+     "20231229"
+    ]
+   }
+  },
+  {
+   "path": "raw/top_inst.part000.parquet",
+   "table": "raw/top_inst",
+   "rows": 500000,
+   "bytes": 6143027,
+   "sha256": "af89998c05741233bcf4012f1e434e10e65f140f3ca9401c859d0bec8f0c0b59",
+   "date_ranges": {
+    "trade_date": [
+     "20200102",
+     "20220712"
+    ]
+   }
+  },
+  {
+   "path": "raw/top_inst.part001.parquet",
+   "table": "raw/top_inst",
+   "rows": 161073,
+   "bytes": 2673804,
+   "sha256": "c17a8406c1f9bddbf7f9d41fcf4e2f54ae395a82629a711d9db21d620a3d7dd5",
+   "date_ranges": {
+    "trade_date": [
+     "20220712",
+     "20231229"
+    ]
+   }
+  },
+  {
+   "path": "raw/block_trade.parquet",
+   "table": "raw/block_trade",
+   "rows": 80879,
+   "bytes": 609586,
+   "sha256": "ff34329d8b5f2984706a15ea56746fe616b2a0eb44d8eec3dd63ed716a58cb88",
+   "date_ranges": {
+    "trade_date": [
+     "20200102",
+     "20231229"
+    ]
+   }
+  },
+  {
+   "path": "raw/cyq_perf.part000.parquet",
+   "table": "raw/cyq_perf",
+   "rows": 500000,
+   "bytes": 3472583,
+   "sha256": "251ada94fc3bdfb4293739a946288e34fec5e08e1b277aaa47fa0bb234d2d62a",
+   "date_ranges": {
+    "trade_date": [
+     "20200102",
+     "20201012"
+    ]
+   }
+  },
+  {
+   "path": "raw/cyq_perf.part001.parquet",
+   "table": "raw/cyq_perf",
+   "rows": 500000,
+   "bytes": 3656138,
+   "sha256": "1a23dac6e04cd6ba9d9b505712fe848f5e509fb0c5c2a490c3aaf03e3073b52d",
+   "date_ranges": {
+    "trade_date": [
+     "20201012",
+     "20210629"
+    ]
+   }
+  },
+  {
+   "path": "raw/cyq_perf.part002.parquet",
+   "table": "raw/cyq_perf",
+   "rows": 500000,
+   "bytes": 3800329,
+   "sha256": "17a8116375b6902f8500fa22f04d5437a6b51930ca5da3b106685800e77e23a0",
+   "date_ranges": {
+    "trade_date": [
+     "20210629",
+     "20220314"
+    ]
+   }
+  },
+  {
+   "path": "raw/cyq_perf.part003.parquet",
+   "table": "raw/cyq_perf",
+   "rows": 500000,
+   "bytes": 3678408,
+   "sha256": "41b06a069a77022eedcf255d0f525a576ddc0c5f2229f631474673856c3c98b1",
+   "date_ranges": {
+    "trade_date": [
+     "20220314",
+     "20221118"
+    ]
+   }
+  },
+  {
+   "path": "raw/cyq_perf.part004.parquet",
+   "table": "raw/cyq_perf",
+   "rows": 500000,
+   "bytes": 3538089,
+   "sha256": "4a9da449d5319faa142dc8bbab9a2a95cfe1dbab0e54a9473210b9d29237c816",
+   "date_ranges": {
+    "trade_date": [
+     "20221118",
+     "20230724"
+    ]
+   }
+  },
+  {
+   "path": "raw/cyq_perf.part005.parquet",
+   "table": "raw/cyq_perf",
+   "rows": 337590,
+   "bytes": 2365664,
+   "sha256": "066e32fc4c58389c0a3ebe2558f19de0b0ff044964e39ea8497868349672f02e",
+   "date_ranges": {
+    "trade_date": [
+     "20230724",
+     "20231229"
+    ]
+   }
+  },
+  {
+   "path": "raw/top10_holders.part000.parquet",
+   "table": "raw/top10_holders",
+   "rows": 500000,
+   "bytes": 1153628,
+   "sha256": "df77d26e1c4aa95c31a331770a3734687ec9b6d647c5ba0e7fa927a5e9c45462",
+   "date_ranges": {
+    "ann_date": [
+     "20170103",
+     "20231229"
+    ],
+    "end_date": [
+     "20131231",
+     "20231229"
+    ]
+   }
+  },
+  {
+   "path": "raw/top10_holders.part001.parquet",
+   "table": "raw/top10_holders",
+   "rows": 79698,
+   "bytes": 255981,
+   "sha256": "ce2353d3548ba1d5582c7daebcfdf219eddc0996b3bb3d419294303fef213617",
+   "date_ranges": {
+    "ann_date": [
+     "20200103",
+     "20231226"
+    ],
+    "end_date": [
+     "20161231",
+     "20231220"
+    ]
+   }
+  },
+  {
+   "path": "raw/forecast.parquet",
+   "table": "raw/forecast",
+   "rows": 17811,
+   "bytes": 222434,
+   "sha256": "75644172a02baef78683eab0cee2900e47c53755ab4130edca3160c9b4b3bc33",
+   "date_ranges": {
+    "ann_date": [
+     "20200102",
+     "20231229"
+    ],
+    "end_date": [
+     "20191231",
+     "20231231"
+    ]
+   }
+  },
+  {
+   "path": "raw/express.parquet",
+   "table": "raw/express",
+   "rows": 4046,
+   "bytes": 50178,
+   "sha256": "9fdb576e0c6f626fb62855721255b9d56e8face935ef6bec3ecb398929f7daeb",
+   "date_ranges": {
+    "ann_date": [
+     "20200107",
+     "20231024"
+    ],
+    "end_date": [
+     "20190930",
+     "20230930"
+    ]
+   }
+  },
+  {
+   "path": "raw/stk_holdertrade.parquet",
+   "table": "raw/stk_holdertrade",
+   "rows": 33141,
+   "bytes": 157666,
+   "sha256": "355940a4bcd3f4ead86df80289ce4205bdfb5aa8ce73e02496d7d81eaaf4a983",
+   "date_ranges": {
+    "ann_date": [
+     "20200102",
+     "20231229"
+    ]
+   }
+  },
+  {
+   "path": "raw/repurchase.parquet",
+   "table": "raw/repurchase",
+   "rows": 14046,
+   "bytes": 190574,
+   "sha256": "c02c1114f88db988dfe4fee936f722068b1f77b8c26ecaae9520938479f34540",
+   "date_ranges": {
+    "ann_date": [
+     "20200102",
+     "20231229"
+    ]
+   }
+  },
+  {
+   "path": "raw/stk_holdernumber.parquet",
+   "table": "raw/stk_holdernumber",
+   "rows": 96604,
+   "bytes": 583159,
+   "sha256": "2e198dc788418b7b2cdd8bf4c93fbba9c7a1c8936f4ade9411847e5cfd150173",
+   "date_ranges": {
+    "ann_date": [
+     "20200102",
+     "20231229"
+    ],
+    "end_date": [
+     "19990920",
+     "20231231"
+    ]
+   }
+  },
+  {
+   "path": "raw/income.parquet",
+   "table": "raw/income",
+   "rows": 87031,
+   "bytes": 1633132,
+   "sha256": "d4223e84a48c4bbdc2daa742151362722402996c4a6a5da1ce69bc611cb3e8ea",
+   "date_ranges": {
+    "ann_date": [
+     "20150129",
+     "20231208"
+    ],
+    "f_ann_date": [
+     "20170104",
+     "20231226"
+    ],
+    "end_date": [
+     "20141231",
+     "20230930"
+    ]
+   }
+  },
+  {
+   "path": "raw/index_member_all.parquet",
+   "table": "raw/index_member_all",
+   "rows": 3135,
+   "bytes": 22528,
+   "sha256": "2aac449b695b2fe758401150fe2d2a07e05d286c68f3a8e5408d699ab8d0740c",
+   "date_ranges": {
+    "in_date": [
+     "19891101",
+     "20231208"
+    ]
+   }
+  },
+  {
+   "path": "raw/share_float.parquet",
+   "table": "raw/share_float",
+   "rows": 288636,
+   "bytes": 541343,
+   "sha256": "60b809461f6794c6b995ce3d8b51e8363ae35b79273cd1083c51c0d0d16c7357",
+   "date_ranges": {
+    "ann_date": [
+     "20140722",
+     "20231228"
+    ],
+    "float_date": [
+     "20191226",
+     "20231229"
+    ]
+   }
+  },
+  {
+   "path": "raw/pledge_stat.parquet",
+   "table": "raw/pledge_stat",
+   "rows": 387129,
+   "bytes": 224981,
+   "sha256": "f60c5263420556f020e039083e967f1576d5c33e7c8952f5c712c3b426af43de",
+   "date_ranges": {
+    "end_date": [
+     "20200103",
+     "20231229"
+    ]
+   }
+  },
+  {
+   "path": "raw/stk_surv.parquet",
+   "table": "raw/stk_surv",
+   "rows": 231478,
+   "bytes": 863633,
+   "sha256": "589c78520e9210a9e4cf417923c53fde13d0551d895ad3435efed8abed4d9f27",
+   "date_ranges": {
+    "surv_date": [
+     "20210805",
+     "20231229"
     ]
    }
   }
