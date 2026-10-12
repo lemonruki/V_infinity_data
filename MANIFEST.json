@@ -1,13 +1,16 @@
 {
  "kind": "V_infinity research snapshot",
+ "format": 2,
  "family": "research_snapshot",
  "start": "20200102",
  "end": "20231229",
+ "warmup_start": "20200102",
+ "decision_start": "20200102",
  "fin_floor": "20170101",
  "pilot": false,
- "commit": "65ddaff5f3581279937192e0fb9f92739d7f512d",
+ "commit": "5550a455d8aeca65165044683790a0ff36de6c34",
  "dirty": false,
- "created_at": "2026-10-12 15:25:06",
+ "created_at": "2026-10-13 01:44:43",
  "n_dates": 970,
  "universe": [
   "000001",
@@ -3495,8 +3498,8 @@
    "path": "raw/daily.part000.parquet",
    "table": "raw/daily",
    "rows": 500000,
-   "bytes": 3911122,
-   "sha256": "16e9566dae769d912319e6f93a3601a0d964e4ccd88e7b8c582caf8824bf18d2",
+   "bytes": 10058262,
+   "sha256": "8129c5a183f96d0bad2ab5eb527f19cffa5dcd9575c65c2f2459e950d90ed1d1",
    "date_ranges": {
     "trade_date": [
      "20200102",
@@ -3508,8 +3511,8 @@
    "path": "raw/daily.part001.parquet",
    "table": "raw/daily",
    "rows": 500000,
-   "bytes": 3895722,
-   "sha256": "c0d020f2791bfe4ebe9a46890d79755aab91a04bf33a0b44fb36312adcfef5ba",
+   "bytes": 10028899,
+   "sha256": "6233ea41154d358b613e98b6c500d2a8158784fd5d184bae81c32f17b4199688",
    "date_ranges": {
     "trade_date": [
      "20200915",
@@ -3521,8 +3524,8 @@
    "path": "raw/daily.part002.parquet",
    "table": "raw/daily",
    "rows": 500000,
-   "bytes": 3839029,
-   "sha256": "fcf3dac545d432a925a038848c346d19532b15b0a85f71e9c11dd31b30d80dfe",
+   "bytes": 10031368,
+   "sha256": "7d4ade2429a1e1e9d97b64c027d87310d516cdce69b0541874dfaf0b5bec2a61",
    "date_ranges": {
     "trade_date": [
      "20210527",
@@ -3534,8 +3537,8 @@
    "path": "raw/daily.part003.parquet",
    "table": "raw/daily",
    "rows": 500000,
-   "bytes": 3813718,
-   "sha256": "7f2cf90b05698b83a39d1e230ddf9c2db8f4e05a0988699e6112663630451eed",
+   "bytes": 9984035,
+   "sha256": "ad952b10d204f332590271e545a7d8d1af5322e9449373a5e0ab58a23514da1a",
    "date_ranges": {
     "trade_date": [
      "20220120",
@@ -3547,8 +3550,8 @@
    "path": "raw/daily.part004.parquet",
    "table": "raw/daily",
    "rows": 500000,
-   "bytes": 3846067,
-   "sha256": "366c89b205414d6dd0848ccb3cf0504ccae43f366df23cb7d498cf1f9ce9a49d",
+   "bytes": 9968290,
+   "sha256": "a57afa2ae1ab1a038271be558bae7860f0ccfeef76b2c4f741aa9f1373c14daa",
    "date_ranges": {
     "trade_date": [
      "20220919",
@@ -3560,11 +3563,102 @@
    "path": "raw/daily.part005.parquet",
    "table": "raw/daily",
    "rows": 489781,
-   "bytes": 3911036,
-   "sha256": "385fba30e06ccfa4b35bab437a14001f44f0fab719f3c9c1c7d32b8eb33cd2fa",
+   "bytes": 9869658,
+   "sha256": "3e4e62c7372f1e0d753ac68ce911c37a556f849375b2dcc5ab4516ff4e37df31",
    "date_ranges": {
     "trade_date": [
      "20230518",
+     "20231229"
+    ]
+   }
+  },
+  {
+   "path": "raw/adj_factor.part000.parquet",
+   "table": "raw/adj_factor",
+   "rows": 500000,
+   "bytes": 474964,
+   "sha256": "81db01274b597c61b97878549c4fca3b6ced77f6139b30e12f541cf747d0351e",
+   "date_ranges": {
+    "trade_date": [
+     "20200102",
+     "20200914"
+    ]
+   }
+  },
+  {
+   "path": "raw/adj_factor.part001.parquet",
+   "table": "raw/adj_factor",
+   "rows": 500000,
+   "bytes": 485656,
+   "sha256": "a99e789487c8eb380ba9f264f7278c77d36a711d08ee72df3b0e4a2b9ee19472",
+   "date_ranges": {
+    "trade_date": [
+     "20200914",
+     "20210525"
+    ]
+   }
+  },
+  {
+   "path": "raw/adj_factor.part002.parquet",
+   "table": "raw/adj_factor",
+   "rows": 500000,
+   "bytes": 519280,
+   "sha256": "65d0c63db3039244fcd59ddbeb1d48b3fbb76e855af05b616acb1c7b4ca95a21",
+   "date_ranges": {
+    "trade_date": [
+     "20210525",
+     "20220117"
+    ]
+   }
+  },
+  {
+   "path": "raw/adj_factor.part003.parquet",
+   "table": "raw/adj_factor",
+   "rows": 500000,
+   "bytes": 648231,
+   "sha256": "027455603fb89eb31a6e7c1eac88e99d58001248c51d25b122f4102a7839df82",
+   "date_ranges": {
+    "trade_date": [
+     "20220117",
+     "20220913"
+    ]
+   }
+  },
+  {
+   "path": "raw/adj_factor.part004.parquet",
+   "table": "raw/adj_factor",
+   "rows": 500000,
+   "bytes": 515408,
+   "sha256": "b05ec580bc65d4c6bb7d9c46d6d03b780bb0754e26e3a3a7410af865a76121d3",
+   "date_ranges": {
+    "trade_date": [
+     "20220913",
+     "20230511"
+    ]
+   }
+  },
+  {
+   "path": "raw/adj_factor.part005.parquet",
+   "table": "raw/adj_factor",
+   "rows": 500000,
+   "bytes": 536844,
+   "sha256": "8fd182ad537dfa033ef960f43de3be150c3bdbf29656a45e48c6c2cc1289ad1f",
+   "date_ranges": {
+    "trade_date": [
+     "20230511",
+     "20231227"
+    ]
+   }
+  },
+  {
+   "path": "raw/adj_factor.part006.parquet",
+   "table": "raw/adj_factor",
+   "rows": 7525,
+   "bytes": 33937,
+   "sha256": "96ce9122acc4d07b7c26206d41b886cb3e794bf25507cdd6826aa85f73016261",
+   "date_ranges": {
+    "trade_date": [
+     "20231227",
      "20231229"
     ]
    }
